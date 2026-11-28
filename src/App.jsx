@@ -5,8 +5,12 @@ import CoinTable from "./components/CoinTable";
 import Loader from "./components/Loader";
 import ErrorMessage from "./components/ErrorMessage";
 import styles from "./App.module.css";
+import { useTheme } from "./hooks/useTheme";
+import ThemeToggle from "./components/ThemeToggle";
 
 function App() {
+  const { theme, toggleTheme } = useTheme();
+
   const {
     coins,
     isLoading,
@@ -41,8 +45,11 @@ function App() {
   return (
     <main className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Crypto Watchlist</h1>
-        <p className={styles.subtitle}>Топ-50 монет по капитализации</p>
+        <div>
+          <h1 className={styles.title}>Crypto Watchlist</h1>
+          <p className={styles.subtitle}>Топ-50 монет по капитализации</p>
+        </div>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
       <div className={styles.controls}>
