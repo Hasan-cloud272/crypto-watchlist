@@ -1,12 +1,14 @@
 import { memo } from "react";
 import { formatPrice, formatPercent, formatMarketCap } from "../utils/formatters";
-import styles from "./CoinRow.module.css";
+import { usePriceFlash } from "../hooks/usePriceFlash";
 import CoinIcon from "./CoinIcon";
+import styles from "./CoinRow.module.css";
+
 
 function CoinRow({ coin, isFavorite, onToggleFavorite }) {
+  const flash = usePriceFlash(coin.current_price);
   const change = coin.price_change_percentage_24h;
-  const changeClass =
-    change > 0 ? styles.positive : change < 0 ? styles.negative : "";
+  const changeClass = change > 0 ? styles.positive : change < 0 ? styles.negative : "";
 
   return (
     <tr>
@@ -31,7 +33,14 @@ function CoinRow({ coin, isFavorite, onToggleFavorite }) {
           <span className={styles.symbol}>{coin.symbol.toUpperCase()}</span>
         </div>
       </td>
-      <td className={styles.number}>{formatPrice(coin.current_price)}</td>
+      <td className={styles.number}>
+        <span
+          key={flash?.count}
+          className={flash ? styles[flash.direction] : undefined}
+        >
+          {formatPrice(coin.current_price)}
+        </span>
+      </td>
       <td className={`${styles.number} ${changeClass}`}>
         {formatPercent(change)}
       </td>

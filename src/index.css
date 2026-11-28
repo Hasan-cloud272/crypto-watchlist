@@ -15,6 +15,8 @@
   --error-border: #fca5a5;
   --error-text: #b91c1c;
   --spinner-track: #dddddd;
+  --flash-up: rgba(22, 163, 74, 0.25);
+  --flash-down: rgba(220, 38, 38, 0.25);
 }
 
 [data-theme="dark"] {
@@ -31,6 +33,8 @@
   --error-bg: #2a1215;
   --error-border: #7f1d1d;
   --spinner-track: #334155;
+  --flash-up: rgba(74, 222, 128, 0.25);
+  --flash-down: rgba(248, 113, 113, 0.25);
 }
 
 *,

@@ -34,3 +34,39 @@
 .negative {
   color: var(--negative);
 }
+
+.up,
+.down {
+  display: inline-block;
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .up {
+    animation: flash-up 1.2s ease-out;
+  }
+
+  .down {
+    animation: flash-down 1.2s ease-out;
+  }
+}
+
+@keyframes flash-up {
+  from {
+    background-color: var(--flash-up);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  from {
+    background-color: var(--flash-down);
+  }
+  to {
+    background-color: transparent;
+  }
+}
