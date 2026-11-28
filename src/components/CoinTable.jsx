@@ -1,9 +1,15 @@
 import CoinRow from "./CoinRow";
 import styles from "./CoinTable.module.css";
 
-function CoinTable({ coins, favorites, onToggleFavorite }) {
+function CoinTable({ coins, favorites, onToggleFavorite, showFavoritesOnly }) {
   if (coins.length === 0) {
-    return <p className={styles.empty}>Ничего не найдено</p>;
+    const isFavoritesEmpty = showFavoritesOnly && favorites.length === 0;
+
+    return (
+      <p className={styles.empty} role="status">
+        {isFavoritesEmpty ? "В избранном пока пусто" : "Ничего не найдено"}
+      </p>
+    );
   }
 
   return (

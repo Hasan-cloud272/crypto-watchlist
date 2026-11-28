@@ -33,6 +33,7 @@ function App() {
         coins={coins}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
+        showFavoritesOnly={showFavoritesOnly}
       />
     );
   }
