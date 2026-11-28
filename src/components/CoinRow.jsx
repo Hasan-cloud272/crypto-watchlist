@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { formatPrice, formatPercent, formatMarketCap } from "../utils/formatters";
 import styles from "./CoinRow.module.css";
+import CoinIcon from "./CoinIcon";
 
 function CoinRow({ coin, isFavorite, onToggleFavorite }) {
   const change = coin.price_change_percentage_24h;
@@ -25,13 +26,7 @@ function CoinRow({ coin, isFavorite, onToggleFavorite }) {
       </td>
       <td>
         <div className={styles.coin}>
-          <img
-            src={coin.image}
-            alt=""
-            width="24"
-            height="24"
-            loading="lazy"
-          />
+         <CoinIcon src={coin.image} symbol={coin.symbol} />
           <span className={styles.name}>{coin.name}</span>
           <span className={styles.symbol}>{coin.symbol.toUpperCase()}</span>
         </div>
