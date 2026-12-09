@@ -34,6 +34,7 @@ function CoinRow({ coin, isFavorite, onToggleFavorite }) {
         </div>
       </td>
       <td className={styles.number}>
+        <span className={styles.metricLabel}>Цена</span>
         <span
           key={flash?.count}
           className={flash ? styles[flash.direction] : undefined}
@@ -41,10 +42,14 @@ function CoinRow({ coin, isFavorite, onToggleFavorite }) {
           {formatPrice(coin.current_price)}
         </span>
       </td>
-      <td className={`${styles.number} ${changeClass}`}>
-        {formatPercent(change)}
+      <td className={styles.number}>
+        <span className={styles.metricLabel}>24ч</span>
+        <span className={changeClass || undefined}>{formatPercent(change)}</span>
       </td>
-      <td className={styles.number}>{formatMarketCap(coin.market_cap)}</td>
+      <td className={styles.number}>
+        <span className={styles.metricLabel}>Капитализация</span>
+        <span>{formatMarketCap(coin.market_cap)}</span>
+      </td>
     </tr>
   );
 }

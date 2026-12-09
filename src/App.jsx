@@ -56,11 +56,13 @@ function App() {
         <div className={styles.search}>
           <SearchBar value={search} onChange={setSearch} />
         </div>
-        <SortSelect
-          value={sortBy}
-          onChange={setSortBy}
-          options={SORT_OPTIONS}
-        />
+        <div className={styles.sort}>
+          <SortSelect
+            value={sortBy}
+            onChange={setSortBy}
+            options={SORT_OPTIONS}
+          />
+        </div>
         <label className={styles.checkbox}>
           <input
             type="checkbox"
