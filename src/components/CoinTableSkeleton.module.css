@@ -1,0 +1,44 @@
+.bar {
+  display: inline-block;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.coin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.name {
+  width: 90px;
+}
+
+.value {
+  width: 70px;
+}

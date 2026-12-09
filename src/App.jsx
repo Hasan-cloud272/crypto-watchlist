@@ -2,7 +2,7 @@ import { useCoins, SORT_OPTIONS } from "./hooks/useCoins";
 import SearchBar from "./components/SearchBar";
 import SortSelect from "./components/SortSelect";
 import CoinTable from "./components/CoinTable";
-import Loader from "./components/Loader";
+import CoinTableSkeleton from "./components/CoinTableSkeleton";
 import ErrorMessage from "./components/ErrorMessage";
 import styles from "./App.module.css";
 import { useTheme } from "./hooks/useTheme";
@@ -28,7 +28,7 @@ function App() {
 
   let content;
   if (isLoading) {
-    content = <Loader />;
+  content = <CoinTableSkeleton />;
   } else if (error) {
     content = <ErrorMessage message={error.message} onRetry={refetch} />;
   } else {
