@@ -4,24 +4,30 @@ A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. B
 
 **Live demo:** https://crypto-watchlist-inky.vercel.app
 
-![Crypto Watchlist screenshot](docs/screenshot.png)
+![Crypto Watchlist, light theme](docs/screenshot.png)
+![Crypto Watchlist, dark theme](docs/screenshot-dark.png)
 
 ## Features
 
 - Top 50 coins with price, 24h change and market cap
 - Search by name or ticker with debounce
-- Sorting by price and 24h change
-- Favorites persisted in `localStorage`
-- Loading and error states with a retry button
-- Responsive layout, accessible controls (ARIA labels, keyboard focus)
+- Sorting by market cap, price and 24h change
+- Favorites persisted in `localStorage`, with an "only favorites" filter
+- Auto-refresh every 60 seconds without a loading flicker; if a background refresh fails, the last data stays on screen
+- Price change highlight: a short green flash when the price rises and a red one when it falls
+- Light and dark theme: manual toggle, choice saved in `localStorage`, system preference used on the first visit, smooth color transition
+- Loading skeleton instead of a spinner, error state with a retry button, empty states for "nothing found" and "no favorites yet"
+- Coin icons with a letter badge fallback when the image cannot be loaded
+- Responsive layout, accessible controls (ARIA labels, keyboard focus, reduced-motion support)
 
 ## Tech Stack
 
 - **React** (hooks, `memo`, `useMemo`, `useCallback`)
 - **Vite** for dev server and build
-- **CSS Modules** for scoped component styles
+- **CSS Modules** for scoped component styles, CSS variables for theming
 - **ESLint** with the React Hooks ruleset
 - **CoinGecko API** (public endpoint, no key required)
+- **Vercel** for hosting (auto-deploy on push to `main`)
 
 ## Architecture
 
@@ -35,7 +41,8 @@ services  →  hooks  →  components
 ```
 src/
 ├── components/   # presentational components (props in, JSX out)
-├── hooks/        # useFetch, useDebounce, useLocalStorage, useCoins
+├── hooks/        # useFetch, useDebounce, useLocalStorage, useCoins,
+│                 # useInterval, usePriceFlash, useTheme
 ├── services/     # API calls (plain JS, no React)
 ├── utils/        # pure formatting helpers
 ├── App.jsx       # composition of the screen
@@ -44,8 +51,11 @@ src/
 
 Key decisions:
 
-- **Custom hooks** keep logic out of components: `useFetch` handles loading/error state and cancels stale requests via `AbortController`; `useCoins` combines data, search, sorting and favorites into a single interface for the UI.
+- **Custom hooks** keep logic out of components: `useFetch` handles loading/error state and cancels stale requests via `AbortController`; `useCoins` combines data, search, sorting, favorites and auto-refresh into a single interface for the UI.
+- **Silent refresh**: `useFetch` exposes `refetch` (shows the loading state) and `refresh` (updates data in place and ignores failures), so the 60-second timer never turns the table back into a skeleton.
 - **Derived data** (filtered and sorted list) is computed with `useMemo` instead of being duplicated in state.
+- **Price flash** is computed in `usePriceFlash` by comparing the new price with the previous one during render; the animation is plain CSS and restarts through a changing `key`.
+- **Theming** works through a `data-theme` attribute on `<html>` and CSS variables, so components know nothing about the active theme.
 - **API layer isolated** in `services/`, so the data source can change without touching the UI.
 - **Favorites store only coin ids**, while fresh prices always come from the API.
 - **Formatting** relies on `Intl.NumberFormat` (currency, compact market cap).
@@ -74,13 +84,13 @@ Open http://localhost:5173.
 
 ## Notes on the API
 
-The free CoinGecko endpoint has a rate limit. When it is exceeded, the app shows an error message with a retry button. Coin icons are loaded from CoinGecko's CDN and hidden gracefully if they fail to load.
+The free CoinGecko endpoint has a rate limit. If it is exceeded on the first load, the app shows an error message with a retry button; failures during background refresh are ignored and the last successful data stays visible. Coin icons are loaded from CoinGecko's CDN, which may be unreachable in some networks, so a letter badge is shown until (or instead of) the real icon.
 
 ## Roadmap
 
 - [ ] 7-day price sparkline for each coin
 - [ ] Currency switch (USD / EUR)
-- [ ] Auto-refresh with request caching
+- [ ] Response caching to stay within the API rate limit
 - [ ] Unit tests for hooks and utils
 
 ## Author
