@@ -6,6 +6,7 @@ A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. B
 
 ![Crypto Watchlist, light theme](docs/screenshot.png)
 ![Crypto Watchlist, dark theme](docs/screenshot-dark.png)
+![Crypto Watchlist, favorites](docs/screenshot-favorites.png)
 
 ## Features
 
