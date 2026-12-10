@@ -4,7 +4,6 @@ A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. B
 
 **Live demo:** https://crypto-watchlist-inky.vercel.app
 
-![Crypto Watchlist, light theme](docs/screenshot.png)
 ![Crypto Watchlist, dark theme](docs/screenshot-dark.png)
 ![Crypto Watchlist, favorites](docs/screenshot-favorites.png)
 
