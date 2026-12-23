@@ -81,7 +81,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .scroll {
     overflow-x: visible;
     padding: 4px 12px;

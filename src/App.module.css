@@ -1,23 +1,55 @@
 .page {
   position: relative;
   isolation: isolate;
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: clip;
 }
 
-.glow {
+.waves {
   position: fixed;
-  inset: -20% -10% auto;
-  height: 70vh;
-  pointer-events: none;
+  inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(circle at 18% 20%, var(--glow-a), transparent 32%),
-    radial-gradient(circle at 82% 8%, var(--glow-b), transparent 28%);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  fill: currentColor;
+}
+
+.waveBack {
+  top: -12vh;
+  height: 62vh;
+  color: var(--wave-b);
+}
+
+.waveHigh {
+  top: 18vh;
+  height: 58vh;
+  color: var(--wave-d);
+}
+
+.waveMid {
+  top: 42vh;
+  height: 56vh;
+  color: var(--wave-a);
+}
+
+.waveFront {
+  bottom: -10vh;
+  height: 52vh;
+  color: var(--wave-c);
 }
 
 .container {
-  max-width: 980px;
+  width: min(1120px, 100%);
   margin: 0 auto;
   padding: 28px 16px 40px;
 }
@@ -125,8 +157,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .glow {
-    animation: drift 16s ease-in-out infinite alternate;
+  .waveBack {
+    animation: drift-back 26s linear infinite;
+  }
+
+  .waveHigh {
+    animation: drift-high 20s linear infinite;
+  }
+
+  .waveMid {
+    animation: drift-mid 16s linear infinite;
+  }
+
+  .waveFront {
+    animation: drift-front 12s linear infinite;
   }
 
   .header,
@@ -139,12 +183,39 @@
   }
 }
 
-@keyframes drift {
+@keyframes drift-back {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(0, 18px, 0) scale(1.04);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes drift-high {
+  from {
+    transform: translate3d(-50%, 1.2vh, 0);
+  }
+  to {
+    transform: translate3d(0, -1.2vh, 0);
+  }
+}
+
+@keyframes drift-mid {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drift-front {
+  from {
+    transform: translate3d(0, 1.5vh, 0);
+  }
+  to {
+    transform: translate3d(-50%, -1.5vh, 0);
   }
 }
 
@@ -160,6 +231,25 @@
 }
 
 @media (max-width: 720px) {
+  .waveBack,
+  .waveHigh,
+  .waveMid,
+  .waveFront {
+    height: 48vh;
+  }
+
+  .waveBack {
+    top: -8vh;
+  }
+
+  .waveHigh {
+    top: 22vh;
+  }
+
+  .waveMid {
+    top: 46vh;
+  }
+
   .header {
     align-items: flex-start;
   }

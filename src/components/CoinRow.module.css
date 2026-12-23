@@ -110,7 +110,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .star {
     display: inline-flex;
     align-items: center;
