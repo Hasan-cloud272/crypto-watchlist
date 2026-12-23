@@ -19,10 +19,13 @@
   --flash-up: rgba(15, 122, 62, 0.18);
   --flash-down: rgba(180, 51, 51, 0.18);
   --shadow: 0 16px 40px rgba(70, 58, 40, 0.08);
-  --wave-a: rgba(15, 122, 116, 0.22);
-  --wave-b: rgba(168, 118, 58, 0.18);
-  --wave-c: rgba(78, 112, 104, 0.16);
-  --wave-d: rgba(92, 132, 148, 0.14);
+  --ocean-top: #ebe4d8;
+  --ocean-bottom: #ddd4c6;
+  --wave-body: #3f7f7a;
+  --wave-deep: #2f6668;
+  --wave-crest: #1f6d68;
+  --wave-glow: rgba(31, 109, 104, 0.18);
+  --wave-glow-soft: rgba(168, 132, 78, 0.16);
   --row-hover: rgba(15, 127, 122, 0.07);
   --on-accent: #f7f4ee;
 }
@@ -48,10 +51,13 @@
   --flash-up: rgba(74, 222, 128, 0.22);
   --flash-down: rgba(251, 113, 133, 0.22);
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
-  --wave-a: rgba(61, 205, 196, 0.2);
-  --wave-b: rgba(88, 140, 196, 0.18);
-  --wave-c: rgba(251, 191, 36, 0.1);
-  --wave-d: rgba(125, 168, 214, 0.14);
+  --ocean-top: #0b1c28;
+  --ocean-bottom: #061018;
+  --wave-body: #1c6d78;
+  --wave-deep: #123e52;
+  --wave-crest: #3dcdc4;
+  --wave-glow: rgba(61, 205, 196, 0.2);
+  --wave-glow-soft: rgba(88, 140, 196, 0.16);
   --row-hover: rgba(61, 205, 196, 0.08);
   --on-accent: #06201e;
 }
@@ -75,7 +81,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  background: var(--bg);
+  background: var(--ocean-bottom);
   color: var(--text);
 }
 

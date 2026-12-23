@@ -10,21 +10,9 @@ import styles from "./App.module.css";
 import { useTheme } from "./hooks/useTheme";
 import ThemeToggle from "./components/ThemeToggle";
 import { summarizeCoins } from "./utils/summarizeCoins";
+import OceanBackground from "./components/OceanBackground";
 
 const SORT_VALUES = new Set(SORT_OPTIONS.map((option) => option.value));
-
-function Wave({ className }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 2880 320"
-      preserveAspectRatio="none"
-      focusable="false"
-    >
-      <path d="M0,150 C240,250 480,50 720,150 C960,250 1200,50 1440,150 C1680,250 1920,50 2160,150 C2400,250 2640,50 2880,150 L2880,320 L0,320 Z" />
-    </svg>
-  );
-}
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -69,12 +57,7 @@ function App() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.waves} aria-hidden="true">
-        <Wave className={`${styles.wave} ${styles.waveBack}`} />
-        <Wave className={`${styles.wave} ${styles.waveHigh}`} />
-        <Wave className={`${styles.wave} ${styles.waveMid}`} />
-        <Wave className={`${styles.wave} ${styles.waveFront}`} />
-      </div>
+      <OceanBackground />
       <main className={styles.container}>
         <header className={styles.header}>
           <div>

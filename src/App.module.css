@@ -7,47 +7,6 @@
   overflow-x: clip;
 }
 
-.waves {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.wave {
-  position: absolute;
-  left: 0;
-  width: 200%;
-  fill: currentColor;
-}
-
-.waveBack {
-  top: -12vh;
-  height: 62vh;
-  color: var(--wave-b);
-}
-
-.waveHigh {
-  top: 18vh;
-  height: 58vh;
-  color: var(--wave-d);
-}
-
-.waveMid {
-  top: 42vh;
-  height: 56vh;
-  color: var(--wave-a);
-}
-
-.waveFront {
-  bottom: -10vh;
-  height: 52vh;
-  color: var(--wave-c);
-}
-
 .container {
   width: min(1120px, 100%);
   margin: 0 auto;
@@ -157,22 +116,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .waveBack {
-    animation: drift-back 26s linear infinite;
-  }
-
-  .waveHigh {
-    animation: drift-high 20s linear infinite;
-  }
-
-  .waveMid {
-    animation: drift-mid 16s linear infinite;
-  }
-
-  .waveFront {
-    animation: drift-front 12s linear infinite;
-  }
-
   .header,
   .controls {
     animation: rise 0.55s ease both;
@@ -180,42 +123,6 @@
 
   .controls {
     animation-delay: 0.08s;
-  }
-}
-
-@keyframes drift-back {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes drift-high {
-  from {
-    transform: translate3d(-50%, 1.2vh, 0);
-  }
-  to {
-    transform: translate3d(0, -1.2vh, 0);
-  }
-}
-
-@keyframes drift-mid {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes drift-front {
-  from {
-    transform: translate3d(0, 1.5vh, 0);
-  }
-  to {
-    transform: translate3d(-50%, -1.5vh, 0);
   }
 }
 
@@ -231,25 +138,6 @@
 }
 
 @media (max-width: 720px) {
-  .waveBack,
-  .waveHigh,
-  .waveMid,
-  .waveFront {
-    height: 48vh;
-  }
-
-  .waveBack {
-    top: -8vh;
-  }
-
-  .waveHigh {
-    top: 22vh;
-  }
-
-  .waveMid {
-    top: 46vh;
-  }
-
   .header {
     align-items: flex-start;
   }
