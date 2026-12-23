@@ -1,9 +1,16 @@
 .input {
   width: 100%;
+  min-height: 42px;
   padding: 10px 14px;
   border: 1px solid var(--border-input);
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 16px;
-  background: var(--surface);
+  background: var(--surface-solid);
   color: var(--text);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
 }

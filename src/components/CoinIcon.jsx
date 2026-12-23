@@ -9,19 +9,15 @@ const IMAGE_MIRROR_HOST = "assets.coingecko.com";
 function coinIconSources(src, symbol) {
   const sources = [];
 
-  if (src) {
-    try {
-      const url = new URL(src);
-      if (url.hostname === BLOCKED_IMAGE_HOST) {
-        url.hostname = IMAGE_MIRROR_HOST;
-      }
-      sources.push(url.toString());
-    } catch {
-      sources.push(src);
+  if (src && isAllowedImageUrl(src)) {
+    const url = new URL(src);
+    if (url.hostname === BLOCKED_IMAGE_HOST) {
+      url.hostname = IMAGE_MIRROR_HOST;
     }
+    sources.push(url.toString());
   }
 
-  if (symbol) {
+  if (symbol && SAFE_SYMBOL.test(symbol)) {
     sources.push(
       `https://assets.coincap.io/assets/icons/${encodeURIComponent(symbol.toLowerCase())}@2x.png`
     );
@@ -39,18 +35,36 @@ function sourceKey(src, symbol) {
   }
 }
 
-function CoinIcon({ src, symbol }) {
+const ALLOWED_IMAGE_HOSTS = new Set([
+  "assets.coingecko.com",
+  "coin-images.coingecko.com",
+  "assets.coincap.io",
+]);
+
+const SAFE_SYMBOL = /^[a-z0-9._-]{1,20}$/i;
+
+function isAllowedImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && ALLOWED_IMAGE_HOSTS.has(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function CoinIcon({ src, symbol, eager = false }) {
   const sources = coinIconSources(src, symbol);
   return (
     <CoinIconImage
       key={sourceKey(sources[0], symbol)}
       sources={sources}
       symbol={symbol}
+      eager={eager}
     />
   );
 }
 
-function CoinIconImage({ sources, symbol }) {
+function CoinIconImage({ sources, symbol, eager }) {
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const current = sources[index];
@@ -71,7 +85,7 @@ function CoinIconImage({ sources, symbol }) {
           alt=""
           width="24"
           height="24"
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}

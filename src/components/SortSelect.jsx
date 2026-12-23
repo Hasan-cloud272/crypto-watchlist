@@ -1,12 +1,12 @@
 import styles from "./SortSelect.module.css";
 
-function SortSelect({ value, onChange, options }) {
+function SortSelect({ id, value, onChange, options }) {
   return (
     <select
+      id={id}
       className={styles.select}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      aria-label="Сортировка"
+      onChange={(event) => onChange(event.target.value)}
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>

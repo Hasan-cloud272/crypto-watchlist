@@ -1,5 +1,9 @@
 .scroll {
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .table {
@@ -9,37 +13,78 @@
 
 .table th,
 .table td {
-  padding: 12px 10px;
+  padding: 13px 12px;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .table th {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-align: left;
-}
-
-.table th {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .table .number {
   text-align: right;
 }
 
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .empty {
-  padding: 48px 0;
+  padding: 48px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
   text-align: center;
   color: var(--text-muted);
+  background: var(--surface);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .table tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .table tbody tr:hover {
+    background: var(--row-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .table tbody tr {
+    animation: row-in 0.42s ease both;
+  }
+
+  .table tbody tr:nth-child(1) { animation-delay: 0.02s; }
+  .table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+  .table tbody tr:nth-child(3) { animation-delay: 0.08s; }
+  .table tbody tr:nth-child(4) { animation-delay: 0.11s; }
+  .table tbody tr:nth-child(5) { animation-delay: 0.14s; }
+  .table tbody tr:nth-child(6) { animation-delay: 0.17s; }
+  .table tbody tr:nth-child(7) { animation-delay: 0.2s; }
+  .table tbody tr:nth-child(8) { animation-delay: 0.23s; }
+  .table tbody tr:nth-child(n + 9) { animation-delay: 0.26s; }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 720px) {
   .scroll {
     overflow-x: visible;
+    padding: 4px 12px;
   }
 
   .table,
@@ -66,6 +111,10 @@
     width: 100%;
     padding: 12px 0;
     border-bottom: 1px solid var(--border);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: none;
   }
 
   .table th,

@@ -7,6 +7,29 @@
   cursor: pointer;
 }
 
+.starOn {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--star) 70%, transparent));
+}
+
+.badge {
+  display: inline-block;
+  min-width: 4.6em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  text-align: center;
+}
+
+.positive.badge,
+.badge.positive {
+  background: color-mix(in srgb, var(--positive) 16%, transparent);
+}
+
+.negative.badge,
+.badge.negative {
+  background: color-mix(in srgb, var(--negative) 16%, transparent);
+}
+
 .coin {
   display: flex;
   align-items: center;
@@ -48,6 +71,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .star {
+    transition: transform 0.18s ease;
+  }
+
+  .star:hover {
+    transform: scale(1.12);
+  }
+
+  .star:active {
+    transform: scale(0.92);
+  }
+
   .up {
     animation: flash-up 1.2s ease-out;
   }

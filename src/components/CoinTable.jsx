@@ -17,18 +17,19 @@ function CoinTable({ coins, favorites, onToggleFavorite, showFavoritesOnly }) {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th aria-label="Избранное" />
-            <th>Монета</th>
-            <th className={styles.number}>Цена</th>
-            <th className={styles.number}>24ч</th>
-            <th className={styles.number}>Капитализация</th>
+            <th scope="col" aria-label="Избранное" />
+            <th scope="col">Монета</th>
+            <th scope="col" className={styles.number}>Цена</th>
+            <th scope="col" className={styles.number}>24ч</th>
+            <th scope="col" className={styles.number}>Капитализация</th>
           </tr>
         </thead>
         <tbody>
-          {coins.map((coin) => (
+          {coins.map((coin, index) => (
             <CoinRow
               key={coin.id}
               coin={coin}
+              eagerIcon={index < 8}
               isFavorite={favorites.includes(coin.id)}
               onToggleFavorite={onToggleFavorite}
             />

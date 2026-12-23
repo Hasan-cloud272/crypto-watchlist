@@ -1,19 +1,28 @@
 .bar {
   display: inline-block;
   height: 14px;
-  border-radius: 4px;
-  background: var(--border);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--border) 0%,
+    color-mix(in srgb, var(--accent) 28%, var(--border)) 50%,
+    var(--border) 100%
+  );
+  background-size: 200% 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .bar {
-    animation: pulse 1.2s ease-in-out infinite;
+    animation: shimmer 1.3s ease-in-out infinite;
   }
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
   }
 }
 

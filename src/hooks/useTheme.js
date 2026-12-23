@@ -8,15 +8,18 @@ function getSystemTheme() {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useLocalStorage("theme", getSystemTheme());
+  const [storedTheme, setTheme] = useLocalStorage("theme", getSystemTheme());
+  const theme = storedTheme === "dark" || storedTheme === "light"
+    ? storedTheme
+    : getSystemTheme();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   const toggleTheme = useCallback(
-    () => setTheme((prev) => (prev === "dark" ? "light" : "dark")),
-    [setTheme]
+    () => setTheme(theme === "dark" ? "light" : "dark"),
+    [setTheme, theme]
   );
 
   return { theme, toggleTheme };

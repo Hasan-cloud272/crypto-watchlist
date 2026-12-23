@@ -1,9 +1,16 @@
 .select {
+  min-height: 42px;
   padding: 10px 14px;
   border: 1px solid var(--border-input);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: 12px;
+  background: var(--surface-solid);
   font-size: 16px;
   color: var(--text);
   cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
 }

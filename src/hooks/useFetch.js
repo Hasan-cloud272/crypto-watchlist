@@ -4,6 +4,7 @@ export function useFetch(fetcher) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [updatedAt, setUpdatedAt] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
   const isSilentRef = useRef(false);
 
@@ -16,9 +17,11 @@ export function useFetch(fetcher) {
       .then((result) => {
         setData(result);
         setError(null);
+        setUpdatedAt(new Date());
       })
       .catch((err) => {
         if (err.name === "AbortError") return;
+        console.error("Не удалось загрузить данные", err);
         if (!isSilent) setError(err);
       })
       .finally(() => {
@@ -40,5 +43,5 @@ export function useFetch(fetcher) {
     setReloadKey((key) => key + 1);
   }, []);
 
-  return { data, error, isLoading, refetch, refresh };
+  return { data, error, isLoading, updatedAt, refetch, refresh };
 }

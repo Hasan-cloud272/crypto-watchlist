@@ -13,8 +13,8 @@ export function useLocalStorage(key, initialValue) {
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // хранилище недоступно или переполнено: работаем без сохранения
+    } catch (error) {
+      console.error("Не удалось сохранить данные в localStorage", error);
     }
   }, [key, value]);
 
