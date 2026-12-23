@@ -1,6 +1,6 @@
 # Crypto Watchlist
 
-A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. Built with React and Vite on top of the public CoinGecko API.
+A responsive crypto dashboard with a welcome page and a live top-50 market view. Built with React and Vite on top of the public CoinGecko API.
 
 **Live demo:** https://crypto-watchlist-inky.vercel.app
 
@@ -9,13 +9,14 @@ A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. B
 
 ## Features
 
-- Top 50 coins with price, 24h change and market cap
+- Welcome page with a typewriter heading, staggered highlight cards, and animated waves
+- Top 50 coins with price, 24h change, and market cap
 - Search by name or ticker with debounce
-- Sorting by market cap, price and 24h change
+- Sorting by market cap, price, and 24h change
 - Favorites persisted in `localStorage`, with an "only favorites" filter
 - Auto-refresh every 60 seconds without a loading flicker; if a background refresh fails, the last data stays on screen
 - Price change highlight: a short green flash when the price rises and a red one when it falls
-- Light and dark theme: manual toggle, choice saved in `localStorage`, system preference used on the first visit, smooth color transition
+- Light and dark trading-style themes: manual toggle, choice saved in `localStorage`, system preference used on the first visit, smooth color transition
 - Loading skeleton instead of a spinner, error state with a retry button, empty states for "nothing found" and "no favorites yet"
 - Coin icons with a letter badge fallback when the image cannot be loaded
 - Responsive layout, accessible controls (ARIA labels, keyboard focus, reduced-motion support)
@@ -31,26 +32,28 @@ A responsive dashboard for tracking the top 50 cryptocurrencies by market cap. B
 
 ## Architecture
 
-The code is split into three layers with one-way dependencies:
+The code is split into layers with one-way dependencies:
 
 ```
-services  →  hooks  →  components
+services  →  hooks  →  pages / components
 (data)      (logic)      (UI)
 ```
 
 ```
 src/
 ├── components/   # presentational components (props in, JSX out)
+├── pages/        # WelcomePage and MarketPage
 ├── hooks/        # useFetch, useDebounce, useLocalStorage, useCoins,
-│                 # useInterval, usePriceFlash, useTheme
+│                 # useInterval, usePriceFlash, useTheme, useRoute
 ├── services/     # API calls (plain JS, no React)
 ├── utils/        # pure formatting helpers
-├── App.jsx       # composition of the screen
+├── App.jsx       # route shell
 └── main.jsx
 ```
 
 Key decisions:
 
+- **Two client routes**: `/` is the welcome page, `/market` is the watchlist. Unknown paths fall back to `/`.
 - **Custom hooks** keep logic out of components: `useFetch` handles loading/error state and cancels stale requests via `AbortController`; `useCoins` combines data, search, sorting, favorites and auto-refresh into a single interface for the UI.
 - **Silent refresh**: `useFetch` exposes `refetch` (shows the loading state) and `refresh` (updates data in place and ignores failures), so the 60-second timer never turns the table back into a skeleton.
 - **Derived data** (filtered and sorted list) is computed with `useMemo` instead of being duplicated in state.
@@ -84,7 +87,7 @@ Open http://localhost:5173.
 
 ## Notes on the API
 
-The free CoinGecko endpoint has a rate limit. If it is exceeded on the first load, the app shows an error message with a retry button; failures during background refresh are ignored and the last successful data stays visible. Coin icons are loaded from CoinGecko's CDN, which may be unreachable in some networks, so a letter badge is shown until (or instead of) the real icon.
+The free CoinGecko endpoint has a rate limit. If it is exceeded on the first load, the app shows an error message with a retry button; failures during background refresh are ignored and the last successful data stays visible. Coin icons are loaded from CoinGecko's CDN, with a fallback host and a letter badge if an image cannot be loaded.
 
 ## Roadmap
 
